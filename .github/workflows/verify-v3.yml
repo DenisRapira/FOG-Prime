@@ -12,8 +12,20 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        # A newer hosted SDK also changes the runtime bundled in the single-file EXEs.
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/fog-release-sdk
         with:
-          global-json-file: global.json
+          dotnet-version: '10.0.404'
+      - name: Verify the release SDK
+        shell: pwsh
+        run: |
+          $expected = (Get-Content v3/global.json -Raw | ConvertFrom-Json).sdk.version
+          $actual = dotnet --version
+          if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) {
+            throw "Release SDK mismatch: expected $expected, got $actual"
+          }
+          Write-Host "Release SDK: $actual"
       - uses: cygwin/cygwin-install-action@121fc294c6b6864e1d52caeaa5c8ddb33d3e90f3 # v6
         with:
           platform: x86_64
