@@ -15,15 +15,20 @@ if ($status.stable.url -cne "https://github.com/DenisRapira/FOG-Prime/releases/t
 if ($ExpectedVersion -and $ExpectedVersion -cne $status.candidate.version) {
     throw 'Requested version does not match the source candidate.'
 }
-[xml]$project = Get-Content -LiteralPath (Join-Path $root 'FOG.WebView2/FOG.WebView2.csproj') -Raw
-$version = [string]$project.Project.PropertyGroup.Version
-if ($version -cne $status.candidate.version) { throw 'Project version does not match candidate metadata.' }
-$framework = [string]$project.Project.PropertyGroup.TargetFramework
-if ($framework -notmatch '^net(\d+)\.0-windows$' -or $status.candidate.framework -cne ".NET $($Matches[1])") {
+$version = $status.candidate.version
+foreach ($project in 'UI','FOG.Agent','FOG.Protocol') {
+    $assembly = Get-Content -LiteralPath (Join-Path $root "v3/$project/Properties/AssemblyInfo.cs") -Raw
+    if (!$assembly.Contains('AssemblyInformationalVersion("' + $version + '")')) {
+        throw "$project version does not match $version"
+    }
+}
+[xml]$project = Get-Content -LiteralPath (Join-Path $root 'v3/UI/FOG Prime.csproj') -Raw
+$framework = [string]($project.Project.PropertyGroup.TargetFramework | Where-Object { $_ })
+if ($framework -notmatch '^net(\d+)\.0-windows[\d.]*$' -or $status.candidate.framework -cne ".NET $($Matches[1])") {
     throw 'Candidate framework does not match the application project.'
 }
-$html = Get-Content -LiteralPath (Join-Path $root 'FOG.WebView2/wwwroot/index.html') -Raw
-if (-not $html.Contains("<title>FOG Prime $version</title>")) { throw 'Embedded UI version is stale.' }
+$html = Get-Content -LiteralPath (Join-Path $root 'v3/UI/FOG.WebView2.wwwroot.index.html') -Raw
+if (!$html.Contains('<title>FOG Prime</title>')) { throw 'Missing embedded UI title.' }
 if (-not (Test-Path -LiteralPath (Join-Path $root "docs/RELEASE-$version.md"))) { throw 'Candidate release notes are missing.' }
 foreach ($relative in @('docs/index.html', 'docs/ru/index.html')) {
     $page = Get-Content -LiteralPath (Join-Path $root $relative) -Raw

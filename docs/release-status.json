@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "verifiedAt": "2026-11-27",
+  "verifiedAt": "2026-12-25",
   "repository": "https://github.com/DenisRapira/FOG-Prime",
   "stable": {
-    "version": "2.0.3",
-    "url": "https://github.com/DenisRapira/FOG-Prime/releases/tag/v2.0.3",
+    "version": "3.0.0",
+    "url": "https://github.com/DenisRapira/FOG-Prime/releases/tag/v3.0.0",
     "framework": ".NET 10",
-    "publishedAt": "2026-11-27T20:58:36Z",
+    "publishedAt": "2026-12-23T18:57:38Z",
     "checksumAssetPublished": true
   },
   "candidate": {
-    "version": "2.0.3",
+    "version": "3.0.0",
     "framework": ".NET 10",
     "status": "released"
   }

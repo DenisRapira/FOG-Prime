@@ -1,0 +1,17 @@
+*.json -text
+*.html -text
+*.sha256 -text
+*.ico binary
+*.xaml -text
+*.cs -text
+*.csproj -text
+*.manifest -text
+*.a binary
+*.o binary
+*.mk text eol=lf
+Makefile text eol=lf
+FOG.Engine/upstream/nfq/*.c text eol=lf
+FOG.Engine/upstream/nfq/*.h text eol=lf
+FOG.Engine/targeted-recovery/* text eol=lf
+FOG.Engine/licenses/* -text
+FOG.Engine/Engine-MIT-LICENSE.txt -text

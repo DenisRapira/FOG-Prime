@@ -15,6 +15,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+if ([int]($Version.Split('.')[0]) -ge 3) { throw 'Legacy packaging cannot publish v3. See v3/README.md.' }
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $runtime = (Resolve-Path $EngineRuntime).Path
 $profiles = (Resolve-Path $ProfilesPath).Path

@@ -52,7 +52,7 @@ Connectivity checks contact the services being tested. Update checks contact Git
 
 ## Verify download
 
-Compare the result with the [SHA-256 file](https://github.com/DenisRapira/FOG-Prime/releases/download/v3.0.0/FOG-Prime-v3.0.0-win-x64.zip.sha256) for the **94,665,192-byte** ZIP:
+Compare the result with [SHA256SUMS.txt](https://github.com/DenisRapira/FOG-Prime/releases/download/v3.0.0/SHA256SUMS.txt) or the SHA-256 below for the **94,665,192-byte** Windows ZIP:
 
 ```powershell
 Get-FileHash .\FOG-Prime-v3.0.0-win-x64.zip -Algorithm SHA256
@@ -64,8 +64,10 @@ ec428863ae3ec2a110baaee8166a3c53596e5b3f3757f4aba855fda4ce962428
 
 ## Source and licenses
 
-The Windows release was built locally. The public application source and [build guide](docs/BUILDING.md) still describe **2.0.3**. GitHub's automatic source archives are not installers and do not reproduce the v3.0.0 executable.
+**[v3 build instructions](v3/README.md)** | [UI](v3/UI) | [Agent](v3/FOG.Agent) | [Native Engine](v3/FOG.Engine) | [Protocol](v3/FOG.Protocol) | [Tests](v3/Tests)
 
-Original FOG Prime code is available under the [MIT License](LICENSE). Third-party software retains its own terms. See [Third-party notices](THIRD_PARTY_NOTICES.md) and the bundled `notices/` directory. Cygwin and WinDivert sources are separate release assets, not required to run the app.
+All three FOG executables can be rebuilt from source. Download [FOG-Prime-v3.0.0-source.zip](https://github.com/DenisRapira/FOG-Prime/releases/download/v3.0.0/FOG-Prime-v3.0.0-source.zip) for the recovered C and .NET projects, build inputs, tests and dependency sources. The original `v3.0.0` Git tag and root 2.x projects predate the recovered source. Use [v3/](v3/) for current builds.
+
+Original FOG Prime code is available under the [MIT License](LICENSE). Third-party software retains its own terms. See [Third-party notices](THIRD_PARTY_NOTICES.md) and the bundled `notices/` directory. Cygwin and WinDivert remain separate dependencies.
 
 [Release history](https://github.com/DenisRapira/FOG-Prime/releases) · [Support](SUPPORT.md) · [Security policy](SECURITY.md)

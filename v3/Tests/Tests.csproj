@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net10.0-windows</TargetFramework>
+  <OutputType>Exe</OutputType>
+  <AssemblyName>FOG.Agent.Tests</AssemblyName>
+  <UseWPF>true</UseWPF>
+  <Nullable>enable</Nullable>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <StartupObject>Checks</StartupObject>
+ </PropertyGroup>
+ <ItemGroup>
+  <Compile Include="../Regression.cs"/>
+  <None Include="../FOG.Agent/FOG.Agent.TrustedProfiles.json" Link="profiles.json" CopyToOutputDirectory="PreserveNewest"/>
+  <ProjectReference Include="../UI/FOG Prime.csproj"/>
+  <ProjectReference Include="../FOG.Agent/FOG.Agent.csproj"/>
+ </ItemGroup>
+</Project>

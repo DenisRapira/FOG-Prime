@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>FOG Prime</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="FOG.WebView2.wwwroot.index.html" />
+    <None Remove="FOG.WebView2.TrustedAgent.sha256" />
+    <EmbeddedResource Include="FOG.WebView2.wwwroot.index.html" LogicalName="FOG.WebView2.wwwroot.index.html" />
+    <EmbeddedResource Include="FOG.WebView2.TrustedAgent.sha256" LogicalName="FOG.WebView2.TrustedAgent.sha256" />
+    <Page Remove="FOG.WebView2\DiagnosticsWindow.xaml" />
+    <Page Remove="FOG.WebView2\MainWindow.xaml" />
+    <Page Remove="FOG.WebView2\NetworkSettingsWindow.xaml" />
+    <Page Include="FOG.WebView2\DiagnosticsWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="diagnosticswindow.xaml" />
+    <Page Include="FOG.WebView2\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Page Include="FOG.WebView2\NetworkSettingsWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="networksettingswindow.xaml" />
+    <Resource Remove="assets\fog-prime.ico" />
+    <Resource Include="assets\fog-prime.ico" LogicalName="assets/fog-prime.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../FOG.Agent/FOG.Agent/Domains/DomainRules.cs" Link="Local/DomainRules.cs" />
+    <ProjectReference Include="../FOG.Protocol/FOG.Protocol.csproj" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+  </ItemGroup>
+</Project>

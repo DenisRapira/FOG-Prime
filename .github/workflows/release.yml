@@ -9,7 +9,12 @@ permissions:
   contents: read
 
 jobs:
+  verify-v3:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v3.')
+    uses: ./.github/workflows/verify-v3.yml
+
   windows-x64:
+    if: startsWith(github.ref, 'refs/tags/v2.')
     runs-on: windows-latest
     outputs:
       version: ${{ steps.version.outputs.value }}

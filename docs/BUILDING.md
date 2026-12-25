@@ -1,3 +1,5 @@
+> **3.0.0:** Use the [v3 build and test guide](../v3/README.md). The following procedure is for the legacy 2.x projects only.
+
 # Building FOG Prime
 
 These instructions describe FOG Prime 2.0.3/.NET 10, not the previous 2.0.2/.NET 8 archive. The published 2.0.3 package retains the user-accepted runtime bytes; see RELEASE-ACCEPTANCE-2.0.3.md for build and release provenance.

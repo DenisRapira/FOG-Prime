@@ -9,6 +9,9 @@ permissions:
   contents: read
 
 jobs:
+  verify-v3:
+    uses: ./.github/workflows/verify-v3.yml
+
   dotnet:
     runs-on: windows-latest
     steps:

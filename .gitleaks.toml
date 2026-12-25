@@ -7,7 +7,11 @@ useDefault = true
 [[allowlists]]
 description = "SHA-256 payload digest, not a Discord credential"
 condition = "AND"
-paths = ['''^FOG\.Engine/payloads/flowseal-1\.10\.2/manifest\.json$''']
+paths = [
+    '''^FOG\.Engine/payloads/flowseal-1\.10\.2/manifest\.json$''',
+    '''^v3/FOG\.Agent/FOG\.Agent\.TrustedRuntimeManifest\.json$''',
+    '''^v3/release-manifest\.json$''',
+]
 regexTarget = "match"
 regexes = ['''ACTIVE_DISCORD_UDP\.bin": "2FE18B3BD20807D36704D0B072092EE49AE84EDCA907A4420AB9A0F0F28FDDCF"''']
 

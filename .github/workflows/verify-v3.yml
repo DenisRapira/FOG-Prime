@@ -1,0 +1,37 @@
+name: Reproduce FOG Prime v3.0.0
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+      - uses: cygwin/cygwin-install-action@121fc294c6b6864e1d52caeaa5c8ddb33d3e90f3 # v6
+        with:
+          platform: x86_64
+          site: https://mirrors.kernel.org/sourceware/cygwin/
+          check-sig: true
+          packages: gcc-core make zlib-devel libintl-devel=0.22.5-1 libiconv-devel
+      - name: Rebuild UI, Agent and Engine from source
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'FOG-Prime-v3.0.0-win-x64.zip'
+          Invoke-WebRequest 'https://github.com/DenisRapira/FOG-Prime/releases/download/v3.0.0/FOG-Prime-v3.0.0-win-x64.zip' -OutFile $zip
+          ./v3/Build.ps1 -CygwinRoot C:\cygwin -RuntimeArchive $zip
+      - name: Run offline policy and recovery fixtures
+        shell: pwsh
+        run: |
+          dotnet build v3/Tests -c Release -clp:ErrorsOnly
+          if ($LASTEXITCODE) { throw 'Test build failed.' }
+          foreach ($suite in 'adaptive','home47') {
+            dotnet v3/Tests/bin/Release/net10.0-windows/FOG.Agent.Tests.dll $suite
+            if ($LASTEXITCODE) { throw "Failed: $suite" }
+          }

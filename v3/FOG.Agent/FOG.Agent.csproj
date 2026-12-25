@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>FOG.Agent</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="FOG.Agent.TrustedGames.json" />
+    <None Remove="FOG.Agent.TrustedProfiles.json" />
+    <None Remove="FOG.Agent.TrustedRuntimeManifest.json" />
+    <EmbeddedResource Include="FOG.Agent.TrustedGames.json" LogicalName="FOG.Agent.TrustedGames.json" />
+    <EmbeddedResource Include="FOG.Agent.TrustedProfiles.json" LogicalName="FOG.Agent.TrustedProfiles.json" />
+    <EmbeddedResource Include="FOG.Agent.TrustedRuntimeManifest.json" LogicalName="FOG.Agent.TrustedRuntimeManifest.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FOG.Protocol/FOG.Protocol.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.12" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.12" />
+  </ItemGroup>
+</Project>

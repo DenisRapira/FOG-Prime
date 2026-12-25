@@ -1,0 +1,6 @@
+<Project>
+  <!-- Isolate v3 from the legacy solution's compiler settings. -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

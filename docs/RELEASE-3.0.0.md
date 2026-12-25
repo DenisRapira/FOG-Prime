@@ -1,6 +1,6 @@
 # FOG Prime v3.0.0 | Modern Glass
 
-**Windows x64** · [Download the app](https://github.com/DenisRapira/FOG-Prime/releases/download/v3.0.0/FOG-Prime-v3.0.0-win-x64.zip) · [SHA-256](https://github.com/DenisRapira/FOG-Prime/releases/download/v3.0.0/FOG-Prime-v3.0.0-win-x64.zip.sha256)
+**Windows x64** · [Download the app](https://github.com/DenisRapira/FOG-Prime/releases/download/v3.0.0/FOG-Prime-v3.0.0-win-x64.zip) · [Full source](https://github.com/DenisRapira/FOG-Prime/releases/download/v3.0.0/FOG-Prime-v3.0.0-source.zip) · [SHA-256 checksums](https://github.com/DenisRapira/FOG-Prime/releases/download/v3.0.0/SHA256SUMS.txt)
 
 This is the corrected build. The server illustration now keeps its original colors when the connection reaches **Ready** or **Connected via VPN**.
 
@@ -32,6 +32,11 @@ Get-FileHash .\FOG-Prime-v3.0.0-win-x64.zip -Algorithm SHA256
 ec428863ae3ec2a110baaee8166a3c53596e5b3f3757f4aba855fda4ce962428
 ```
 
-The corrected build passed 117 isolated main-window checks, including a rendered-color check. The update did not change the Agent, Engine, driver or profiles from the initial 3.0.0 candidate. Service checks do not certify voice quality, video playback or compatibility on every network.
+### Source and verification
 
-**Source note:** This is a locally built Windows distribution. GitHub's automatic source archives reflect the public repository, whose application sources are still at 2.0.3. They do not reproduce the 3.0.0 binaries. Dependency sources are separate from the app download.
+- **FOG-Prime-v3.0.0-source.zip** includes the UI, Agent, protocol, native Engine C source, build scripts, tests and input files. Cygwin and WinDivert source archives are included under `dependencies/`. No prebuilt FOG executable is used as a build input.
+- **SHA256SUMS.txt** covers the Windows and developer ZIP files. GitHub's automatic archives for the original v3.0.0 tag are older; use the named source ZIP.
+- All three rebuilt executables match the corrected Windows package byte for byte. The UI, Agent and Engine use the same release hashes. The native runtime retains its historical identifier `2.0.3-targeted.28`.
+- Tests cover isolated Windows desktops, TLS parsing, policy transitions, all eight profile/filter combinations and a driver-free control host. These checks do not certify live voice, uninterrupted video playback or game compatibility on every network.
+
+The original Windows ZIP is unchanged. See the [build guide](https://github.com/DenisRapira/FOG-Prime/tree/main/v3) for exact versions and verification steps.

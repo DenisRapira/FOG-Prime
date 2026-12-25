@@ -25,6 +25,15 @@ foreach ($profile in $profiles) {
         }
     }
 }
+# v3 includes the artwork license in addition to the general software notices.
+# Require the complete pinned inventory; a version string alone is not trust.
+$infoPath = Join-Path $root 'app/build-info.json'
+$build = Get-Content -LiteralPath $infoPath -Raw | ConvertFrom-Json
+if ($build.version -ceq '3.0.0') {
+    . (Join-Path $PSScriptRoot '../v3/Release.ps1')
+    Assert-ReleaseTree $root
+    [void]$expected.Add('THIRD-PARTY-NOTICES.txt')
+}
 $actual = @(Get-ChildItem -LiteralPath $root -Recurse -Force)
 foreach ($item in $actual) {
     $relative = [IO.Path]::GetRelativePath($root, $item.FullName).Replace('\', '/')
@@ -38,7 +47,6 @@ foreach ($item in $actual) {
     }
 }
 if ($expected.Count) { throw "Missing package files: $([string]::Join(', ', $expected))" }
-$build = Get-Content -LiteralPath (Join-Path $root 'app/build-info.json') -Raw | ConvertFrom-Json
 $hashedFiles = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
 foreach ($item in $actual | Where-Object { -not $_.PSIsContainer }) {
     $relative = [IO.Path]::GetRelativePath($root, $item.FullName).Replace('\', '/')
